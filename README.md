@@ -1,1 +1,97 @@
-# lab10
+# Домашняя работа 10      
+# Варинат 18
+# Условие
+Составьте программу, которая для заданной пользователем фигуры (параллелограмма) предлагает меню выбора одной из операций:
+
+1.рассчитать площадь;
+2.вывести определение фигуры;
+3.нарисовать фигуру.
+
+![](10.1.png)
+
+![](10.2.png)
+
+# Код
+```c
+#include <stdio.h>
+#include <math.h>
+void main() {
+	setlocale(LC_ALL, "RUS");
+	homework();
+	return 0;
+}
+
+	float area_parallelogram(float a, float h) {
+	return a * h;
+}
+
+void definition_parallelogram() { 
+	printf("Параллелограмм – это четырехугольник, у которого противоположные стороны попарно параллельны.\n");
+}
+
+void draw_parallelogram(int h, int a, char ch, int A) {
+	double shift, rad_A;
+
+	rad_A = A * PI / 180.0;
+	shift = tan(rad_A);
+
+	for (int row = 1; row <= h; row++) {
+		int sp = (int)(row * shift);
+		for (int i = 0; i < sp; i++) {
+			printf(" ");
+		}
+		for (int col = 1; col <= a; col++) {
+			printf("%c", ch);
+		}
+		printf("\n");
+	}
+}
+
+int homework() {
+	char ch;
+	int h, a, A;
+	int choice;
+
+	printf("--- параллелограмм ---\n");
+
+	printf("введите символ для рисования: ");
+	scanf(" %c", &ch);
+
+	printf("введите высоту параллелограмма: ");
+	scanf("%d", &h);
+
+	printf("введите значение стороны a: ");
+	scanf("%d", &a);
+
+	printf("введите значение острого угла A (< 90 градусов): ");
+	scanf("%d", &A);
+
+	printf("выберите операцию:\n");
+	printf("1 – вассчитать площадь\n");
+	printf("2 – вывести определение фигуры\n");
+	printf("3 – нарисовать фигуру\n");
+	printf("ваш выбор: ");
+	scanf("%d", &choice);
+
+	switch (choice)
+	{
+	case 1:
+		printf("площадь параллелограмма: %.2f\n",
+			area_parallelogram(a, h));
+		break;
+
+	case 2:
+		definition_parallelogram();
+		break;
+
+	case 3:
+		printf("\n");
+		draw_parallelogram(h, a, ch, A);
+		break;
+
+	default:
+		printf("ошибка: такой операции нет.\n");
+	}
+	return 0;
+}
+```
